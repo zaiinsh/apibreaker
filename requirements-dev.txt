@@ -1,0 +1,8 @@
+# Dev/test-only dependencies (running the test suite + benchmark targets).
+# Runtime deps are in requirements.txt; these are NOT needed to use the tool.
+pytest>=8
+httpx>=0.27          # starlette TestClient (GUI tests)
+httpx2               # newer-starlette TestClient transport
+flask>=3             # benchmark targets (clean/expanded) + VAmPI-style apps
+pyjwt>=2.8           # benchmark target tests (JWT minting)
+lxml>=5              # XXE-safe parser used by the benchmark targets

@@ -1,0 +1,64 @@
+# APIBreaker example config. Copy to config.yaml and edit.
+# ONLY test systems you own or are authorized to test.
+
+target: http://127.0.0.1:8901
+
+# License tier: free = CLI engine only. pro = unlocks the GUI dashboard.
+# (Set via APIB_LICENSE env var as well; no payment code inside the tool.)
+license:
+  tier: free
+
+roles:
+  owner:
+    headers:
+      Authorization: "Bearer OWNER_JWT_HERE"
+    # ── v2 session engine (optional) ──────────────────────────────────
+    # auth_flow:
+    #   # OPTION A — login flow: log in once, extract the token from the
+    #   # response, attach it to every later request for this role.
+    #   login:
+    #     method: POST
+    #     path: /api/login
+    #     json: {username: alice, password: changeme}
+    #     extract: {type: json_path, path: "access_token", as: bearer}
+    #     # — or the token arrives as a cookie:
+    #     # extract: {type: cookie, name: session}
+    #     # — or in a raw response header:
+    #     # extract: {type: header, name: "x-auth-token", as: raw_header}
+    #   me_endpoints: ["/api/me", "/api/profile"]  # who-am-I probes
+  other:
+    headers:
+      Authorization: "Bearer OTHER_JWT_HERE"
+  admin:
+    headers:
+      Authorization: "Bearer ADMIN_JWT_HERE"
+  # anonymous is added automatically (no headers)
+  #
+  # OPTION B — OAuth2 password grant:
+  #   owner:
+  #     auth_flow:
+  #       oauth2: {flow: password, token_url: /oauth/token,
+  #                client_id: webapp, username: alice,
+  #                password: changeme, scope: "read write"}
+  #
+  # OPTION C — OAuth2 client-credentials grant:
+  #   service:
+  #     auth_flow:
+  #       oauth2: {flow: client_credentials, token_url: /oauth/token,
+  #                client_id: scanner, client_secret: SECRET, scope: "api"}
+  #
+  # OPTION D — OAuth2 refresh token: the engine mints access tokens with
+  # the refresh_token grant and re-authenticates on 401/403 (max once
+  # per 5s, 10 refreshes per role per scan):
+  #   owner:
+  #     auth_flow:
+  #       oauth2: {flow: refresh_token, token_url: /oauth/token,
+  #                client_id: webapp, refresh_token: REFRESH_TOKEN_HERE}
+  #       me_endpoints: ["/api/users/me"]
+
+checks: all            # or: bola,authn,bopla,resource,bfla,business,ssrf,misconfig,inventory,consumption,injection,graphql,nuclei
+max_requests: 5000
+requests_per_second: 5
+timeout: 15
+allow_destructive: false
+min_confidence: needs-review   # confirmed | likely | needs-review

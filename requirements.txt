@@ -1,0 +1,7 @@
+requests>=2.31
+pyyaml>=6.0
+fastapi>=0.110
+uvicorn>=0.29
+# optional: enables RSA/JWKS generation (embedded RSA jwk in JWT header) and
+# signing RS256 targets in benchmark suites
+cryptography>=41
