@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tests and caches
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# APIBreaker outputs (never commit scan results)
+out/
+*-out/
+*.db
+*.sqlite3
+config.yaml
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
